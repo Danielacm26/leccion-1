@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Inicio de Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+
+    <!-- Correo -->
+    <ion-item>
+      <ion-label position="floating">Correo electrónico</ion-label>
+      <ion-input
+        type="email"
+        name="email"
+        required
+        email
+        ngModel>
+      </ion-input>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="loginForm.submitted && loginForm.controls['email']?.invalid">
+      <p>Ingrese un correo válido.</p>
+    </ion-text>
+
+    <!-- Contraseña -->
+    <ion-item>
+      <ion-label position="floating">Contraseña</ion-label>
+      <ion-input
+        type="password"
+        name="password"
+        required
+        minlength="6"
+        ngModel>
+      </ion-input>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="loginForm.submitted && loginForm.controls['password']?.invalid">
+      <p>La contraseña debe tener al menos 6 caracteres.</p>
+    </ion-text>
+
+    <!-- Botón -->
+    <ion-button
+      expand="block"
+      type="submit"
+      [disabled]="loginForm.invalid"
+      class="ion-margin-top">
+      Iniciar Sesión
+    </ion-button>
+
+  </form>
+
+</ion-content>
